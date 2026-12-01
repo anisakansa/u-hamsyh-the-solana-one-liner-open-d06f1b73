@@ -9,5 +9,12 @@ const LINE =
   "Solana moves your money before you finish blinking \u2014 and it costs less than a penny.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+// Bounty gate: the entry must be exactly one line, 1-200 characters.
+// Fail loudly instead of shipping an out-of-spec line.
+if (LINE.length < 1 || LINE.length > 200 || LINE.includes("\n")) {
+  throw new Error(
+    `one-liner must be a single line of 1-200 characters (got ${LINE.length})`,
+  );
+}
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
